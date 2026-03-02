@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let products = [
+            { id: "P01", name: "Laptop Macbook Pro M3", price: 2000, category: "Laptop", inStock: true},
+            { id: "P02", name: "Chuột không dây Logitech", price: 45, category: "Phụ kiện", inStock: true},
+            { id: "P03", name: "Bàn phím cơ Keychron", price: 95, category: "Phụ kiện", inStock: false},
+            { id: "P04", name: "Màn hình Dell UltraSharp", price: 450, category: "Màn hình", inStock: true},
+            { id: "P05", name: "Tai nghe Sony WH-1000XM5", price: 350, category: "Phụ kiện", inStock: true},
+        ];
+
+        function filterProduct (){
+            let result = products.filter(p => p.inStock === true);
+            console.log(result);
+     
+            let sortPrice = result.sort((a, b) => b.price - a.price);
+            console.log(sortPrice);
+
+            let totalPrice = result.reduce((total, p) => total + p.price, 0);
+            console.log(`Tổng giá sản phẩm còn hàng: ${totalPrice}`);
+        }
+        filterProduct();
+
+        function information(){
+            let result = products.filter(p => p.category === "Phụ kiện");
+            result.forEach(p => console.log(p.name));
+        }
+        information();
+
+    </script>
+</body>
+</html>
